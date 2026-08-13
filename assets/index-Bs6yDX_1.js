@@ -7003,6 +7003,7 @@ const stats = [
 const navLinks = [
   { id: "about", label: "关于我" },
   { id: "works", label: "精选作品" },
+  { id: "gallery", label: "全部作品" },
   { id: "strengths", label: "我的优势" },
   { id: "contact", label: "联系我" }
 ];
@@ -7295,20 +7296,243 @@ function About() {
 function Projects() {
   return /* @__PURE__ */ React.createElement("section", { className: "section", id: "works" }, /* @__PURE__ */ React.createElement("div", { className: "container" }, /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "section-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, /* @__PURE__ */ React.createElement("span", { className: "idx" }, "02"), " SELECTED WORKS"), /* @__PURE__ */ React.createElement("h2", { className: "title" }, "精选项目")), /* @__PURE__ */ React.createElement("div", { className: "desc" }, /* @__PURE__ */ React.createElement("span", { className: "mono" }, "WORKS / 2023 — ", (/* @__PURE__ */ new Date()).getFullYear()), "品牌、产品与视觉的交叉实践，精选部分代表性作品。"))), /* @__PURE__ */ React.createElement("div", { className: "works-list" }, projects.map((p2, i) => /* @__PURE__ */ React.createElement(Reveal, { key: p2.id, delay: i % 2 }, /* @__PURE__ */ React.createElement("article", { className: `work-card ${i % 2 === 1 ? "flip" : ""}` }, /* @__PURE__ */ React.createElement("div", { className: "work-media" }, /* @__PURE__ */ React.createElement("span", { className: "tag" }, p2.category), /* @__PURE__ */ React.createElement("img", { src: p2.image, alt: p2.title, loading: "lazy" }), /* @__PURE__ */ React.createElement("span", { className: "idx" }, p2.index)), /* @__PURE__ */ React.createElement("div", { className: "work-info" }, /* @__PURE__ */ React.createElement("span", { className: "cat" }, p2.category, " — ", p2.year), /* @__PURE__ */ React.createElement("h3", null, p2.title), /* @__PURE__ */ React.createElement("span", { className: "en" }, p2.en), /* @__PURE__ */ React.createElement("p", { className: "desc" }, p2.desc), /* @__PURE__ */ React.createElement("div", { className: "work-meta" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "角色"), p2.role), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, "年份"), p2.year)), /* @__PURE__ */ React.createElement("div", { className: "work-tools" }, p2.tools.map((t2) => /* @__PURE__ */ React.createElement("span", { key: t2 }, t2))), /* @__PURE__ */ React.createElement("span", { className: "work-cta" }, "查看项目 ", /* @__PURE__ */ React.createElement(IconArrow, null)))))))));
 }
+const gallery = [
+  { src: "./images/gallery/g_p05_002.jpg", page: 5, cat: "产品设计", w: 371, h: 525 },
+  { src: "./images/gallery/g_p05_003.jpg", page: 5, cat: "产品设计", w: 371, h: 525 },
+  { src: "./images/gallery/g_p05_004.jpg", page: 5, cat: "产品设计", w: 343, h: 485 },
+  { src: "./images/gallery/g_p05_005.jpg", page: 5, cat: "产品设计", w: 343, h: 485 },
+  { src: "./images/gallery/g_p05_006.jpg", page: 5, cat: "产品设计", w: 371, h: 525 },
+  { src: "./images/gallery/g_p05_007.jpg", page: 5, cat: "产品设计", w: 636, h: 899 },
+  { src: "./images/gallery/g_p05_008.jpg", page: 5, cat: "产品设计", w: 371, h: 525 },
+  { src: "./images/gallery/g_p05_009.jpg", page: 5, cat: "产品设计", w: 371, h: 525 },
+  { src: "./images/gallery/g_p05_010.jpg", page: 5, cat: "产品设计", w: 343, h: 485 },
+  { src: "./images/gallery/g_p05_011.jpg", page: 5, cat: "产品设计", w: 343, h: 485 },
+  { src: "./images/gallery/g_p05_012.jpg", page: 5, cat: "产品设计", w: 343, h: 485 },
+  { src: "./images/gallery/g_p05_013.jpg", page: 5, cat: "产品设计", w: 343, h: 485 },
+  { src: "./images/gallery/g_p06_014.jpg", page: 6, cat: "产品设计", w: 1e3, h: 625 },
+  { src: "./images/gallery/g_p07_015.jpg", page: 7, cat: "产品设计", w: 390, h: 551 },
+  { src: "./images/gallery/g_p07_016.jpg", page: 7, cat: "产品设计", w: 388, h: 549 },
+  { src: "./images/gallery/g_p07_017.jpg", page: 7, cat: "产品设计", w: 378, h: 534 },
+  { src: "./images/gallery/g_p07_018.jpg", page: 7, cat: "产品设计", w: 378, h: 534 },
+  { src: "./images/gallery/g_p07_019.jpg", page: 7, cat: "产品设计", w: 388, h: 549 },
+  { src: "./images/gallery/g_p07_020.jpg", page: 7, cat: "产品设计", w: 388, h: 549 },
+  { src: "./images/gallery/g_p07_021.jpg", page: 7, cat: "产品设计", w: 388, h: 549 },
+  { src: "./images/gallery/g_p07_022.jpg", page: 7, cat: "产品设计", w: 388, h: 549 },
+  { src: "./images/gallery/g_p07_023.jpg", page: 7, cat: "产品设计", w: 378, h: 534 },
+  { src: "./images/gallery/g_p07_024.jpg", page: 7, cat: "产品设计", w: 378, h: 534 },
+  { src: "./images/gallery/g_p07_025.jpg", page: 7, cat: "产品设计", w: 378, h: 534 },
+  { src: "./images/gallery/g_p07_026.jpg", page: 7, cat: "产品设计", w: 378, h: 534 },
+  { src: "./images/gallery/g_p08_027.jpg", page: 8, cat: "包装设计", w: 1e3, h: 562 },
+  { src: "./images/gallery/g_p09_028.jpg", page: 9, cat: "产品设计", w: 469, h: 662 },
+  { src: "./images/gallery/g_p09_029.jpg", page: 9, cat: "产品设计", w: 469, h: 662 },
+  { src: "./images/gallery/g_p09_030.jpg", page: 9, cat: "产品设计", w: 469, h: 662 },
+  { src: "./images/gallery/g_p09_031.jpg", page: 9, cat: "产品设计", w: 469, h: 662 },
+  { src: "./images/gallery/g_p09_032.jpg", page: 9, cat: "产品设计", w: 418, h: 591 },
+  { src: "./images/gallery/g_p09_033.jpg", page: 9, cat: "产品设计", w: 418, h: 591 },
+  { src: "./images/gallery/g_p09_034.jpg", page: 9, cat: "产品设计", w: 418, h: 591 },
+  { src: "./images/gallery/g_p09_035.jpg", page: 9, cat: "产品设计", w: 418, h: 591 },
+  { src: "./images/gallery/g_p09_036.jpg", page: 9, cat: "产品设计", w: 418, h: 591 },
+  { src: "./images/gallery/g_p09_037.jpg", page: 9, cat: "产品设计", w: 418, h: 591 },
+  { src: "./images/gallery/g_p10_038.jpg", page: 10, cat: "产品设计", w: 1e3, h: 625 },
+  { src: "./images/gallery/g_p11_039.jpg", page: 11, cat: "产品设计", w: 400, h: 711 },
+  { src: "./images/gallery/g_p11_040.jpg", page: 11, cat: "产品设计", w: 400, h: 711 },
+  { src: "./images/gallery/g_p11_041.jpg", page: 11, cat: "产品设计", w: 400, h: 711 },
+  { src: "./images/gallery/g_p11_042.jpg", page: 11, cat: "产品设计", w: 460, h: 736 },
+  { src: "./images/gallery/g_p11_043.jpg", page: 11, cat: "产品设计", w: 350, h: 622 },
+  { src: "./images/gallery/g_p11_044.jpg", page: 11, cat: "产品设计", w: 350, h: 622 },
+  { src: "./images/gallery/g_p11_045.jpg", page: 11, cat: "产品设计", w: 350, h: 622 },
+  { src: "./images/gallery/g_p11_046.jpg", page: 11, cat: "产品设计", w: 350, h: 622 },
+  { src: "./images/gallery/g_p11_047.jpg", page: 11, cat: "产品设计", w: 350, h: 622 },
+  { src: "./images/gallery/g_p11_048.jpg", page: 11, cat: "产品设计", w: 350, h: 622 },
+  { src: "./images/gallery/g_p12_049.jpg", page: 12, cat: "产品设计", w: 1e3, h: 562 },
+  { src: "./images/gallery/g_p13_050.jpg", page: 13, cat: "产品设计", w: 418, h: 591 },
+  { src: "./images/gallery/g_p13_051.jpg", page: 13, cat: "产品设计", w: 363, h: 513 },
+  { src: "./images/gallery/g_p13_052.jpg", page: 13, cat: "产品设计", w: 363, h: 513 },
+  { src: "./images/gallery/g_p13_053.jpg", page: 13, cat: "产品设计", w: 363, h: 513 },
+  { src: "./images/gallery/g_p13_054.jpg", page: 13, cat: "产品设计", w: 400, h: 565 },
+  { src: "./images/gallery/g_p13_055.jpg", page: 13, cat: "产品设计", w: 400, h: 565 },
+  { src: "./images/gallery/g_p13_056.jpg", page: 13, cat: "产品设计", w: 400, h: 565 },
+  { src: "./images/gallery/g_p13_057.jpg", page: 13, cat: "产品设计", w: 400, h: 565 },
+  { src: "./images/gallery/g_p13_058.jpg", page: 13, cat: "产品设计", w: 363, h: 513 },
+  { src: "./images/gallery/g_p13_059.jpg", page: 13, cat: "产品设计", w: 363, h: 513 },
+  { src: "./images/gallery/g_p13_060.jpg", page: 13, cat: "产品设计", w: 491, h: 695 },
+  { src: "./images/gallery/g_p13_061.jpg", page: 13, cat: "产品设计", w: 363, h: 513 },
+  { src: "./images/gallery/g_p14_062.jpg", page: 14, cat: "产品设计", w: 1e3, h: 562 },
+  { src: "./images/gallery/g_p15_063.jpg", page: 15, cat: "产品设计", w: 445, h: 629 },
+  { src: "./images/gallery/g_p15_064.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_065.jpg", page: 15, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p15_066.jpg", page: 15, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p15_067.jpg", page: 15, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p15_068.jpg", page: 15, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p15_069.jpg", page: 15, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p15_070.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_071.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_072.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_073.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_074.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_075.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_076.jpg", page: 15, cat: "产品设计", w: 320, h: 452 },
+  { src: "./images/gallery/g_p15_077.jpg", page: 15, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p16_078.jpg", page: 16, cat: "产品设计", w: 1e3, h: 625 },
+  { src: "./images/gallery/g_p17_079.jpg", page: 17, cat: "产品设计", w: 415, h: 586 },
+  { src: "./images/gallery/g_p17_080.jpg", page: 17, cat: "产品设计", w: 415, h: 586 },
+  { src: "./images/gallery/g_p17_081.jpg", page: 17, cat: "产品设计", w: 415, h: 586 },
+  { src: "./images/gallery/g_p17_082.jpg", page: 17, cat: "产品设计", w: 415, h: 586 },
+  { src: "./images/gallery/g_p17_083.jpg", page: 17, cat: "产品设计", w: 430, h: 609 },
+  { src: "./images/gallery/g_p17_084.jpg", page: 17, cat: "产品设计", w: 430, h: 609 },
+  { src: "./images/gallery/g_p17_085.jpg", page: 17, cat: "产品设计", w: 430, h: 609 },
+  { src: "./images/gallery/g_p17_086.jpg", page: 17, cat: "产品设计", w: 430, h: 609 },
+  { src: "./images/gallery/g_p17_087.jpg", page: 17, cat: "产品设计", w: 430, h: 609 },
+  { src: "./images/gallery/g_p17_088.jpg", page: 17, cat: "产品设计", w: 430, h: 609 },
+  { src: "./images/gallery/g_p18_089.jpg", page: 18, cat: "产品设计", w: 1e3, h: 562 },
+  { src: "./images/gallery/g_p19_090.jpg", page: 19, cat: "产品设计", w: 445, h: 629 },
+  { src: "./images/gallery/g_p19_091.jpg", page: 19, cat: "产品设计", w: 445, h: 629 },
+  { src: "./images/gallery/g_p19_092.jpg", page: 19, cat: "产品设计", w: 445, h: 629 },
+  { src: "./images/gallery/g_p19_093.jpg", page: 19, cat: "产品设计", w: 445, h: 629 },
+  { src: "./images/gallery/g_p19_094.jpg", page: 19, cat: "产品设计", w: 445, h: 629 },
+  { src: "./images/gallery/g_p19_095.jpg", page: 19, cat: "产品设计", w: 445, h: 629 },
+  { src: "./images/gallery/g_p19_096.jpg", page: 19, cat: "产品设计", w: 422, h: 597 },
+  { src: "./images/gallery/g_p19_097.jpg", page: 19, cat: "产品设计", w: 422, h: 597 },
+  { src: "./images/gallery/g_p19_098.jpg", page: 19, cat: "产品设计", w: 422, h: 597 },
+  { src: "./images/gallery/g_p19_099.jpg", page: 19, cat: "产品设计", w: 422, h: 597 },
+  { src: "./images/gallery/g_p20_100.jpg", page: 20, cat: "产品设计", w: 1e3, h: 562 },
+  { src: "./images/gallery/g_p21_101.jpg", page: 21, cat: "产品设计", w: 430, h: 609 },
+  { src: "./images/gallery/g_p21_102.jpg", page: 21, cat: "产品设计", w: 444, h: 668 },
+  { src: "./images/gallery/g_p21_103.jpg", page: 21, cat: "产品设计", w: 444, h: 668 },
+  { src: "./images/gallery/g_p21_104.jpg", page: 21, cat: "产品设计", w: 444, h: 668 },
+  { src: "./images/gallery/g_p21_105.jpg", page: 21, cat: "产品设计", w: 392, h: 589 },
+  { src: "./images/gallery/g_p21_106.jpg", page: 21, cat: "产品设计", w: 392, h: 589 },
+  { src: "./images/gallery/g_p21_107.jpg", page: 21, cat: "产品设计", w: 392, h: 589 },
+  { src: "./images/gallery/g_p21_108.jpg", page: 21, cat: "产品设计", w: 392, h: 589 },
+  { src: "./images/gallery/g_p21_109.jpg", page: 21, cat: "产品设计", w: 392, h: 589 },
+  { src: "./images/gallery/g_p21_110.jpg", page: 21, cat: "产品设计", w: 392, h: 589 },
+  { src: "./images/gallery/g_p22_111.jpg", page: 22, cat: "产品设计", w: 1e3, h: 625 },
+  { src: "./images/gallery/g_p23_112.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_113.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_114.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_115.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_116.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_117.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_118.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_119.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_120.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_121.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_122.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p23_123.jpg", page: 23, cat: "产品设计", w: 354, h: 500 },
+  { src: "./images/gallery/g_p24_124.jpg", page: 24, cat: "产品设计", w: 1e3, h: 625 },
+  { src: "./images/gallery/g_p25_125.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_126.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_127.jpg", page: 25, cat: "产品设计", w: 392, h: 589 },
+  { src: "./images/gallery/g_p25_128.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_129.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_130.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_131.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_132.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_133.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_134.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p25_135.jpg", page: 25, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p26_136.jpg", page: 26, cat: "产品设计", w: 1e3, h: 625 },
+  { src: "./images/gallery/g_p27_137.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_138.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_139.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_140.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_141.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_142.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_143.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_144.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_145.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p27_146.jpg", page: 27, cat: "产品设计", w: 410, h: 580 },
+  { src: "./images/gallery/g_p28_147.jpg", page: 28, cat: "产品设计", w: 1e3, h: 625 },
+  { src: "./images/gallery/g_p29_148.jpg", page: 29, cat: "产品设计", w: 421, h: 595 },
+  { src: "./images/gallery/g_p29_149.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_150.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_151.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_152.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_153.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_154.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_155.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_156.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_157.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_158.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_159.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p29_160.jpg", page: 29, cat: "产品设计", w: 381, h: 538 },
+  { src: "./images/gallery/g_p33_161.jpg", page: 33, cat: "产品设计", w: 381, h: 538 }
+];
+const cats = ["全部", ...new Set(gallery.map((g) => g.cat))];
+function Gallery() {
+  const [filter, setFilter] = reactExports.useState("全部");
+  const [active, setActive] = reactExports.useState(null);
+  const items = reactExports.useMemo(
+    () => filter === "全部" ? gallery : gallery.filter((g) => g.cat === filter),
+    [filter]
+  );
+  const close = () => setActive(null);
+  const prev = () => setActive((a) => a === null ? null : (a + items.length - 1) % items.length);
+  const next = () => setActive((a) => a === null ? null : (a + 1) % items.length);
+  reactExports.useEffect(() => {
+    if (active === null) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [active, items.length]);
+  return /* @__PURE__ */ React.createElement("section", { className: "section", id: "gallery" }, /* @__PURE__ */ React.createElement("div", { className: "container" }, /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "section-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, /* @__PURE__ */ React.createElement("span", { className: "idx" }, "03"), " FULL GALLERY"), /* @__PURE__ */ React.createElement("h2", { className: "title" }, "全部作品")), /* @__PURE__ */ React.createElement("div", { className: "desc" }, /* @__PURE__ */ React.createElement("span", { className: "mono" }, "ALL WORKS / ", gallery.length, " IMAGES"), "来自作品集 PDF 的全部产品图片，点击可放大查看。"))), /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "gallery-filters" }, cats.map((c) => /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      key: c,
+      className: `gf-chip ${filter === c ? "on" : ""}`,
+      onClick: () => {
+        setFilter(c);
+        setActive(null);
+      }
+    },
+    c,
+    /* @__PURE__ */ React.createElement("span", { className: "cnt" }, c === "全部" ? gallery.length : gallery.filter((g) => g.cat === c).length)
+  )))), /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "gallery-grid" }, items.map((g, i) => /* @__PURE__ */ React.createElement("button", { key: g.src, className: "g-item", onClick: () => setActive(i) }, /* @__PURE__ */ React.createElement("img", { src: g.src, alt: `作品 P${g.page} ${g.cat}`, loading: "lazy", decoding: "async" }), /* @__PURE__ */ React.createElement("span", { className: "g-cap" }, /* @__PURE__ */ React.createElement("span", { className: "g-page" }, "P", g.page), /* @__PURE__ */ React.createElement("span", { className: "g-cat" }, g.cat))))))), active !== null && items[active] && /* @__PURE__ */ React.createElement("div", { className: "lightbox", onClick: close }, /* @__PURE__ */ React.createElement("button", { className: "lb-close", onClick: close, "aria-label": "关闭" }, "×"), /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      className: "lb-nav lb-prev",
+      "aria-label": "上一张",
+      onClick: (e) => {
+        e.stopPropagation();
+        prev();
+      }
+    },
+    "‹"
+  ), /* @__PURE__ */ React.createElement("div", { className: "lb-body", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("img", { src: items[active].src, alt: "" }), /* @__PURE__ */ React.createElement("div", { className: "lb-meta" }, /* @__PURE__ */ React.createElement("span", null, "P", items[active].page, " · ", items[active].cat), /* @__PURE__ */ React.createElement("span", null, active + 1, " / ", items.length))), /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      className: "lb-nav lb-next",
+      "aria-label": "下一张",
+      onClick: (e) => {
+        e.stopPropagation();
+        next();
+      }
+    },
+    "›"
+  )));
+}
 function Strengths() {
-  return /* @__PURE__ */ React.createElement("section", { className: "section", id: "strengths" }, /* @__PURE__ */ React.createElement("div", { className: "container" }, /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "section-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, /* @__PURE__ */ React.createElement("span", { className: "idx" }, "03"), " CAPABILITIES"), /* @__PURE__ */ React.createElement("h2", { className: "title" }, "我的优势")), /* @__PURE__ */ React.createElement("div", { className: "desc" }, /* @__PURE__ */ React.createElement("span", { className: "mono" }, "STRENGTHS"), "用设计系统思维与 AI 工作流，让创意更快、更稳地落地。"))), /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "strength-statement" }, /* @__PURE__ */ React.createElement("div", { className: "big" }, "设计不是装饰，", /* @__PURE__ */ React.createElement("br", null), "而是", /* @__PURE__ */ React.createElement("span", { className: "accent" }, "解决问题的语言"), "。"), /* @__PURE__ */ React.createElement("div", { className: "note" }, /* @__PURE__ */ React.createElement("span", { className: "mono" }, "MY APPROACH"), "视觉 × 品牌 × AI：以策略为前提，以审美为准绳，以效率为杠杆，在每一个项目中追求「高级、克制、有记忆点」的输出。"))), /* @__PURE__ */ React.createElement("div", { className: "strength-grid" }, strengths.map((s, i) => {
+  return /* @__PURE__ */ React.createElement("section", { className: "section", id: "strengths" }, /* @__PURE__ */ React.createElement("div", { className: "container" }, /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "section-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "eyebrow" }, /* @__PURE__ */ React.createElement("span", { className: "idx" }, "04"), " CAPABILITIES"), /* @__PURE__ */ React.createElement("h2", { className: "title" }, "我的优势")), /* @__PURE__ */ React.createElement("div", { className: "desc" }, /* @__PURE__ */ React.createElement("span", { className: "mono" }, "STRENGTHS"), "用设计系统思维与 AI 工作流，让创意更快、更稳地落地。"))), /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("div", { className: "strength-statement" }, /* @__PURE__ */ React.createElement("div", { className: "big" }, "设计不是装饰，", /* @__PURE__ */ React.createElement("br", null), "而是", /* @__PURE__ */ React.createElement("span", { className: "accent" }, "解决问题的语言"), "。"), /* @__PURE__ */ React.createElement("div", { className: "note" }, /* @__PURE__ */ React.createElement("span", { className: "mono" }, "MY APPROACH"), "视觉 × 品牌 × AI：以策略为前提，以审美为准绳，以效率为杠杆，在每一个项目中追求「高级、克制、有记忆点」的输出。"))), /* @__PURE__ */ React.createElement("div", { className: "strength-grid" }, strengths.map((s, i) => {
     const Icon = iconMap[s.icon];
     return /* @__PURE__ */ React.createElement(Reveal, { key: s.title, delay: i % 3 }, /* @__PURE__ */ React.createElement("div", { className: "strength-card" }, /* @__PURE__ */ React.createElement("div", { className: "top" }, /* @__PURE__ */ React.createElement("span", { className: "ico" }, /* @__PURE__ */ React.createElement(Icon, null)), /* @__PURE__ */ React.createElement("span", { className: "no" }, "0", i + 1)), /* @__PURE__ */ React.createElement("h3", null, s.title), /* @__PURE__ */ React.createElement("div", { className: "en" }, s.en), /* @__PURE__ */ React.createElement("p", { className: "desc" }, s.desc), /* @__PURE__ */ React.createElement("div", { className: "tags" }, s.tags.map((t2) => /* @__PURE__ */ React.createElement("span", { key: t2 }, t2)))));
   }))));
 }
 function Contact() {
-  return /* @__PURE__ */ React.createElement("section", { className: "contact", id: "contact" }, /* @__PURE__ */ React.createElement("div", { className: "contact-grid-bg" }), /* @__PURE__ */ React.createElement("div", { className: "contact-glow" }), /* @__PURE__ */ React.createElement("div", { className: "contact-word" }, "CONTACT"), /* @__PURE__ */ React.createElement("div", { className: "container contact-inner" }, /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("span", { className: "contact-kicker" }, "04 / 联系我 — GET IN TOUCH")), /* @__PURE__ */ React.createElement(Reveal, { delay: 1 }, /* @__PURE__ */ React.createElement("h2", null, contact.heading, /* @__PURE__ */ React.createElement("span", { className: "accent" }, "。"))), /* @__PURE__ */ React.createElement(Reveal, { delay: 2 }, /* @__PURE__ */ React.createElement("p", { className: "sub" }, contact.sub)), /* @__PURE__ */ React.createElement(Reveal, { delay: 3 }, /* @__PURE__ */ React.createElement("a", { className: "contact-mail", href: `mailto:${contact.email}` }, contact.email)), /* @__PURE__ */ React.createElement(Reveal, { delay: 4 }, /* @__PURE__ */ React.createElement("div", { className: "contact-cards" }, contact.socials.map((s) => {
+  return /* @__PURE__ */ React.createElement("section", { className: "contact", id: "contact" }, /* @__PURE__ */ React.createElement("div", { className: "contact-grid-bg" }), /* @__PURE__ */ React.createElement("div", { className: "contact-glow" }), /* @__PURE__ */ React.createElement("div", { className: "contact-word" }, "CONTACT"), /* @__PURE__ */ React.createElement("div", { className: "container contact-inner" }, /* @__PURE__ */ React.createElement(Reveal, null, /* @__PURE__ */ React.createElement("span", { className: "contact-kicker" }, "05 / 联系我 — GET IN TOUCH")), /* @__PURE__ */ React.createElement(Reveal, { delay: 1 }, /* @__PURE__ */ React.createElement("h2", null, contact.heading, /* @__PURE__ */ React.createElement("span", { className: "accent" }, "。"))), /* @__PURE__ */ React.createElement(Reveal, { delay: 2 }, /* @__PURE__ */ React.createElement("p", { className: "sub" }, contact.sub)), /* @__PURE__ */ React.createElement(Reveal, { delay: 3 }, /* @__PURE__ */ React.createElement("a", { className: "contact-mail", href: `mailto:${contact.email}` }, contact.email)), /* @__PURE__ */ React.createElement(Reveal, { delay: 4 }, /* @__PURE__ */ React.createElement("div", { className: "contact-cards" }, contact.socials.map((s) => {
     var _a;
     return /* @__PURE__ */ React.createElement("a", { key: s.label, href: s.href, target: ((_a = s.href) == null ? void 0 : _a.startsWith("http")) ? "_blank" : void 0, rel: "noreferrer" }, /* @__PURE__ */ React.createElement("span", { className: "lbl" }, s.label), /* @__PURE__ */ React.createElement("span", { className: "val" }, s.value));
   })))), /* @__PURE__ */ React.createElement("footer", { className: "contact-foot" }, /* @__PURE__ */ React.createElement("div", { className: "container" }, /* @__PURE__ */ React.createElement("span", null, "© ", (/* @__PURE__ */ new Date()).getFullYear(), " 钟坤泰 ZHONG KUNTAI"), /* @__PURE__ */ React.createElement("span", null, "DESIGNED & BUILT WITH ", /* @__PURE__ */ React.createElement("span", { className: "accent" }, "●"), " IN GUANGZHOU"), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("a", { href: "#top" }, "BACK TO TOP ↑")))));
 }
 function App() {
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement(Hero, null), /* @__PURE__ */ React.createElement(About, null), /* @__PURE__ */ React.createElement(Projects, null), /* @__PURE__ */ React.createElement(Strengths, null), /* @__PURE__ */ React.createElement(Contact, null)));
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Navbar, null), /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement(Hero, null), /* @__PURE__ */ React.createElement(About, null), /* @__PURE__ */ React.createElement(Projects, null), /* @__PURE__ */ React.createElement(Gallery, null), /* @__PURE__ */ React.createElement(Strengths, null), /* @__PURE__ */ React.createElement(Contact, null)));
 }
 client.createRoot(document.getElementById("root")).render(
   /* @__PURE__ */ React.createElement(React.StrictMode, null, /* @__PURE__ */ React.createElement(App, null))
